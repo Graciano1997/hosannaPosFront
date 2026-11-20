@@ -20,116 +20,6 @@ import i18n from "../../i18n";
 import { moneyFields,movementTypeColor } from "../../lib/Enums";
 import { CashSessionHistoricMovements } from "../CashRegister/CashSessionHistoricMovements";
 
-/*
-Generic pendent
-const GenericGraphDetails =React.memo(({title, itemId,dataLines,dataHistory, fetcherData=()=>{}})=>{
-
-        const {t}= useTranslation();
-        const [selected,setSelected]=useState()
-        const [selectedInterval,setSelectedInterval]=useState(CurrentMonthIntervalDays())
-        const currentDate = new Date();
-        const [dayRange,setDayRange]=useState({from:new Date(currentDate.getFullYear(), currentDate.getMonth(), 1),to:new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0)})
-        const dispatch=useDispatch()
-        
-        // const productSaleHistory = useSelector((state)=>state.productState.productSaleHistory);
-
-        useEffect(()=>{
-            dispatch(fetcherData({id:itemId,from:format(dayRange.from,"yyyy-MM-dd"),to:format(dayRange.to,"yyyy-MM-dd")}))
-            // dispatch(fetchProductSaleHistory({id:itemId,from:format(dayRange.from,"yyyy-MM-dd"),to:format(dayRange.to,"yyyy-MM-dd")}))
-        },[dispatch,itemId,dayRange])
-        
-        let locale;
-        switch (i18n.language) {
-        case "pt":
-            locale = pt;
-            break;
-        case "en":
-            locale = enUS;
-            break;
-        case "fr":
-            locale = fr;
-            break;
-        default:
-            locale = enUS; 
-        }
-
-    return(
-        <div>
-            <h1 className="text-xl font-bold mt-[70px] text-center">{title}</h1>
-            <div className="flex justify-around items-center flex-wrap mt-[30px] gap-5">
-            <DayPicker
-                captionLayout="dropdown"
-                animate
-                mode="range"
-                disabled={{ before: new Date(2020, 0, 1), after: new Date() }}
-                
-                selected={selected}
-                onMonthChange={(month)=>{
-                    // this will ensure never get the selected range outside the current month
-                    if(month.getMonth()!==startDate.getMonth() && month.getMonth()!==endDate.getMonth()){
-                        setSelected({from:null,to:null});
-                    }
-                    }}
-                
-                onSelect={(date)=>{ setSelected(date); }}     
-                classNames={{
-                    today:`bg-green-800 text-white rounded`,
-                    selected: `bg-[#333] rounded shadow text-white`,
-                    range: "bg-green-300 text-green-900",
-                    range_start: "rounded-l-lg bg-green-500 text-white",
-                    range_middle:"bg-[#333] text-white",
-                    range_end: "rounded-r-lg bg-green-500 text-white",
-                    chevron: `fill-green-500`,
-                }}  
-                locale={locale }
-                labels={{
-                    labelDayButton: (date, { today, selected }) => {
-                    let label = format(date, "PPPP", { locale: locale });
-                    if (today) label = `Oggi, ${label}`;
-                    if (selected) label = `${label}, selecionado`;
-                    return label;
-                    },
-                    labelWeekNumber: (weekNumber) => ` ${t('week')} ${weekNumber}`,
-                    labelNext: () => t('label_next'),
-                    labelPrevious: () => t('label_previous') ,
-                    labelMonthDropdown: () => t('label_month_dropdown'),
-                    labelYearDropdown: () => t('label_year_dropdown'),
-                }}
-                footer={
-                    <div className="flex gap-3 mt-[5px]">
-            
-                    {                
-                        selected?.from && selected?.to &&
-                        <>
-                        <button  onClick={()=>{
-
-                        if(selected.from!=undefined && selected.to!=undefined ){
-                            const dateInterval = {from:format(selected.from,"yyyy-MM-dd"),to:format(selected.to,"yyyy-MM-dd")}
-                            const interval = DayInterval(dateInterval);
-                            setSelectedInterval(interval);
-                            setDayRange({from:selected.from,to:selected.to})
-                        }
-                    // setSearching(false);
-                    }} className="p-1 rounded bg-green-200 text-black" >{t('confirm')} </button>
-
-                        <button  onClick={()=>{
-                        setSelected(null);
-                        setDayRange({from:new Date(currentDate.getFullYear(), currentDate.getMonth(), 1),to:new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0)})
-                        setSelectedInterval(CurrentMonthIntervalDays())
-                    }} className="p-1 shadow rounded" ><XMarkIcon className="w-6 h-6 text-red-500" /></button>
-                    </>
-                    }
-                    </div>
-                    }
-            />
-            <div className="mt-8 flex justify-around flex-wrap  gap-10">
-                <GenericLineChart width={300} height={300} dataLines={dataLines} info={title}  />
-            </div>
-        </div>
-        </div>
-    )
-}) 
-*/
 
 const GraphDetails =React.memo(
     ({title, itemId})=>{
@@ -178,9 +68,6 @@ const GraphDetails =React.memo(
             locale = enUS; 
         }
 
-
-    
-    
     return(
         <div>
             <h1 className="text-xl font-bold mt-[70px] text-center">{title}</h1>
@@ -409,22 +296,21 @@ const Details = React.memo(({closeDetails,filterDetails=[],rowStyle, itemDetails
     return(
         <Modal helper={closeDetails}>
             <div className="flex p-2">
-            <div className="w-[100%]">
-                <h4 className="text-3xl font-light text-end">{ firstCapitalize(t('details'))}</h4>
-                
-                <div className={`mt-[2rem] p-1 ${hasImage?'grid gap-[2rem] justify-center':'flex'}`} style={{gridTemplateColumns:`${ hasImage ?'10fr 90fr':'100fr'}`}}>      
-                
+            <div className="w-[100%] h-[70vh]">
+                <h4 className="text-3xl font-light text-end">{ firstCapitalize(t('details'))}</h4>                
+                <div className={`mt-[2rem] h-[45vh] p-1 ${hasImage?'grid gap-[2rem] justify-center':'flex'}`} style={{gridTemplateColumns:`${ hasImage ?'15fr 85fr':'100fr'}`}}>      
                 { 
                 hasImage &&
-                 <div className="h-[100%]">
-                <div className="w-[250px] h-[300px] sm:shadow-lg rounded-[16px]">
+                 <div className="h-[100%] ">
+
+                <div className="w-full h-full max-w-[50vw] sm:shadow-lg rounded-[16px]">
                     {itemDetails.image==="none" && <UserIcon className="w-[100%] h-[100%] rounded-[16px]"/> }
                     {itemDetails.image!=="none" &&  <img src={itemDetails.image_url} className="w-[100%] h-[100%] rounded-[16px]" />}
                 </div>
                 </div>
                 }
                 
-                <div className="flex flex-col w-[100%] h-[400px] p-3 rounded sm:shadow overflow-y-scroll">
+                <div className="flex flex-col w-[100%]  p-3 rounded sm:shadow overflow-y-scroll">
                 <div className="flex flex-wrap mt-2 gap-5 justify-center">
                 {keys.map((item)=>
                 <div className="flex flex-col gap-1 shadow-lg p-2 bg-white rounded m-1 cursor-pointer" style={{width:`${hasImage?'45%':'30%'}`, height:'fit-content'}}>

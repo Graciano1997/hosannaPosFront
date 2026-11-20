@@ -10,6 +10,7 @@ const Create=()=>{
     const companyState = useSelector((state)=> state.companyState );
     const dispatch = useDispatch();
     const image = useRef(null);
+    const cover = useRef(null);
 
     const [company, setCompany] = useState(companyState.companyToUpdate || {});
     const {t}=useTranslation();
@@ -28,6 +29,7 @@ const Create=()=>{
 
             if (companyData.id) {
                 delete companyData.image_url;
+                delete companyData.cover_url;
                 delete companyData.updated_at;
             }
 
@@ -40,6 +42,10 @@ const Create=()=>{
 
             if (image.current && image.current.files && image.current.files[0]) {
                 companyForm.append("company[image]", image.current.files[0]);
+            }
+
+            if (cover.current && cover.current.files && cover.current.files[0]) {
+                companyForm.append("company[cover]", cover.current.files[0]);
             }
 
               if (company.id) {
@@ -139,6 +145,13 @@ const Create=()=>{
                     { firstCapitalize(t('image'))}
                     <br />
                     <input type="file" name="image" ref={image} className='p-1 rounded w-[100%] outline-none'/>
+                    </label>
+                    </div>
+                    <div className="w-[50%]">
+                    <label>
+                    { firstCapitalize(t('cover'))}
+                    <br />
+                    <input type="file" name="cover" ref={cover} className='p-1 rounded w-[100%] outline-none'/>
                     </label>
                     </div>
                     </div> 

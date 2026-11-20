@@ -40,7 +40,7 @@ const Tr = React.memo(({ item, index, deleteItem, updateItem, filterRows, filter
                             if(moneyFields.includes(key)){return <Money amount={item[key]}/> }                            
                             if(typeof(item[key]) == "boolean") return(item[key] ? firstCapitalize(t('yes')) : firstCapitalize(t('not')))
                             if(key=="movement_type" || key=="status") return((<span className="flex items-center gap-2"><span className={`w-3 h-3 rounded ${movementTypeColor[item[key]]}`}></span>{t(item[key])}</span>))
-                            if(key == "image_url" && item[key] != "none") return(<div className="flex justify-center"><img src={item[key]} className="w-[40px] h-[40px] rounded-[20px] duration-200 transition-all hover:shadow" /></div>)
+                            if(["image_url","cover_url"].includes(key) && item[key] != "none") return(<div className="flex justify-center"><img src={item[key]} className="w-[40px] h-[40px] rounded-[20px] duration-200 transition-all hover:shadow" /></div>)
                             return (firstCapitalize(t(item[key])))   
                         })()}
                     </td>

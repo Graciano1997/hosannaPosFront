@@ -43,7 +43,7 @@ const Setting=()=>{
 
 
         { appState.activeTab=="tab1" && 
-            <Table filterDetails={[]} setCollection={setCompany}  filterRows={companyState.companyFilterRows} update={updatingCompany} create={companyState.companies?.length>0? null : creatingCompany} deleteItem={deleteCompany} collection={companyState.companies}/>
+            <Table filterDetails={['store','image_url','cover_url']} setCollection={setCompany}  filterRows={companyState.companyFilterRows} update={updatingCompany} create={companyState.companies?.length>0? null : creatingCompany} deleteItem={deleteCompany} collection={companyState.companies}/>
         }
 
         { appState.activeTab=="tab2" && 

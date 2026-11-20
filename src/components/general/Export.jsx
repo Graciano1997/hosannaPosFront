@@ -34,7 +34,7 @@ const Export = ({ stopExporting }) => {
 
     const [pageSetting,setPageSetting]=useState({orientation:'portrait',size:'A4'});
 
-    const filterFilter = ['image', 'profile_id', 'sale_products', 'user_id', 'client_id', 'category_id','company_id', 'parent_category_id', 'output','store_id'];
+    const filteFilter = ['image', 'profile_id', 'sale_products', 'user_id', 'client_id', 'category_id','company_id', 'parent_category_id', 'output','store_id'];
     const fieldRef = useRef(null);
 
     const productUserSelectedFields = productConfigurationFields.filter((item) => item.active).map((item) => item.field);
