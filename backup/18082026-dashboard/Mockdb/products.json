@@ -1,0 +1,80 @@
+[
+    {
+      "id": 1,
+      "name": "Banana",
+      "price":200,
+      "stock": 500,
+      "expire":"12-12-2025"
+    },
+    {
+      "id": 2,
+      "name": "Pera",
+      "stock": 500,
+      "price":200,
+      "expire":null
+    },
+    {
+      "id": 3,
+      "name": "Apples",
+      "stock": 500,
+      "price":200,
+      "expire":null
+    },
+    {
+      "id": 4,
+      "name": "Watter",
+      "stock": 500,
+      "price":200,
+      "expire":null
+    },
+    {
+      "id": 5,
+      "name": "Whysk",
+      "stock": 500,
+      "price":200,
+      "expire":null
+    },
+    {
+      "id": 6,
+      "name": "Tomate",
+      "stock": 500,
+      "price":200,
+      "expire":null
+    },
+    {
+      "id": 7,
+      "name": "Fig",
+      "stock": 500,
+      "price":200,
+      "expire":null
+    },
+    {
+      "id": 8,
+      "name": "Sugar",
+      "stock": 500,
+      "price":200,
+      "expire":null
+    },
+    {
+      "id": 9,
+      "name": "Frango",
+      "stock": 500,
+      "price":200,
+      "expire":null
+    },
+    {
+      "id": 10,
+      "name": "Peixe",
+      "stock": 500,
+      "price":200,
+      "expire":null
+    },
+    {
+      "id": 11,
+      "name": "Hamburguer",
+      "stock": 500,
+      "price":200,
+      "expire":null
+    }
+]
+    
