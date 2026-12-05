@@ -14,4 +14,3 @@ export function getIpTenant() {
 }
 
  export const rootpath = "/";
-   

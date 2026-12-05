@@ -29,7 +29,6 @@ import { firstCapitalize } from './lib/firstCapitalize'
 import { useTranslation } from 'react-i18next'
 import Account from './components/settings/Account'
 import { fetchPrinterConfig } from './slices/printerSlice'
-import MyStore  from './components/mystore/MyStore'
 import StockMovements from './components/Stock/StockMovements'
 import Devolution from './components/devolution/Devolution'
 import CreateCompany from './components/Login/CreateCompany'
@@ -41,7 +40,7 @@ import Goals from './components/goals/Goals'
 import CashRegister from './components/CashRegister/CashRegister'
 import { fetchCashRegisters, validateCurrentUserCashSession } from './slices/cashRegisterSlice'
 import { fetchClients } from './slices/clientSlice'
-
+import MyStore from './components/mystore/MyStore'
 
 
 const RoutesLoggedOut = React.memo(()=>{

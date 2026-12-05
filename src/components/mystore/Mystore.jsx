@@ -58,11 +58,7 @@ const MyStore=()=>{
         collectionToExport={collectionToExport}
         />
         <TabWrapper>
-        {appState.activeTab=="tab1" &&
-            <Table addItem={true} filterDetails={[]} setCollection={setProducts} filterRows={(productState.productFilterRows).concat('category_id')} update={updatingProduct} create={creatingProduct} deleteItem={deleteProduct} dispatcher={setProducts} fetcher={fetchProducts} collection={products || []} loadingMore={loadingMore} fetcherParam={productState.last_created_at}/>
-        }
-
-        {appState.activeTab=="tab2"  && (<ProductDashboard/>)}
+       <h1 className="text-center text-xl text-green-600">Em implementação ....</h1>
         </TabWrapper>
         </CardWrapper>
     )
