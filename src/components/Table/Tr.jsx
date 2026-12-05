@@ -1,5 +1,8 @@
 import React, { useMemo, useState } from "react";
-import { ArrowDownCircleIcon, ArrowDownIcon, ArrowDownTrayIcon, PencilIcon, PlusCircleIcon, PlusIcon, PrinterIcon, TrashIcon, UserIcon } from "@heroicons/react/24/solid";
+import { ArrowDownCircleIcon, 
+        ArrowDownIcon, ArrowDownTrayIcon, PencilIcon,
+        PlusCircleIcon, PlusIcon, PrinterIcon, TrashIcon, UserIcon 
+    } from "@heroicons/react/24/solid";
 import Money from "../general/Money";
 import { useDispatch, useSelector } from "react-redux";
 import { stateDisplay, textDisplay } from "../../lib/activeDisplay";
@@ -32,9 +35,10 @@ const Tr = React.memo(({ item, index, deleteItem, updateItem, filterRows, filter
         <>
             <tr
             key={item.id}
-               className={`${index % 2 == 0 ? rowStyle : ''}   cursor-pointer hover:sm:shadow font-light `}>
+               className={`${index % 2 == 0 ? rowStyle : ''} cursor-pointer hover:sm:shadow font-light `}>
                 {keys.map((key) =>
-                    <td onClick={() => { setShowDetails(true)  }} className="p-1 text-center truncate">
+                    <td onClick={() => { setShowDetails(true)  }} className="p-1 text-center">
+                        <div className="truncate max-w-20 overflow-hidden whitespace-nowrap">
                         {(()=>{
                             if(item[key] == null || item[key] == "null") return('');
                             if(moneyFields.includes(key)){return <Money amount={item[key]}/> }                            
@@ -43,12 +47,12 @@ const Tr = React.memo(({ item, index, deleteItem, updateItem, filterRows, filter
                             if(["image_url","cover_url"].includes(key) && item[key] != "none") return(<div className="flex justify-center"><img src={item[key]} className="w-[40px] h-[40px] rounded-[20px] duration-200 transition-all hover:shadow" /></div>)
                             return (firstCapitalize(t(item[key])))   
                         })()}
+                        </div>
                     </td>
                 )
                 }
                 <td className="flex justify-end  gap-[5px] pr-3">
                     <div className="flex gap-3 ">
-
                         {item.status && addItem &&
                             <div className="flex gap-2 items-center rounded-[16px]  bg-green-100 p-1">
                                 <button onClick={() => {
@@ -138,7 +142,7 @@ const Tr = React.memo(({ item, index, deleteItem, updateItem, filterRows, filter
                             }}><ArrowDownTrayIcon className="w-6 y-6 p-1 text-black hover:shadow hover:rounded" /></button>
                         </div>
                         }
-                        {deleteItem && <button onClick={() => { dispatch(deleteItem(item.id)) }}><TrashIcon className="w-6 y-6 p-1 text-red-300 hover:shadow hover:rounded" /></button>}
+                        {deleteItem && <button onClick={() => {dispatch(deleteItem(item.id)) }}><TrashIcon className="w-6 y-6 p-1 text-red-300 hover:shadow hover:rounded" /></button>}
                             </div>
                     </div>
                 </td>

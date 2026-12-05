@@ -362,5 +362,9 @@
      "until":"until",
      "cash_reinforcement_session": "Cash replenishment",
     "please__open_cash_session":"Please ensure to open cash session before register a spent",
-     "select":"select"
+     "select":"select",
+    "my_store":"my store",
+    "items_per_page":"items per page",
+    "of":"of",
+    "all_category":"all categories"
 }

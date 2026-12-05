@@ -8,7 +8,7 @@ const initialState = {
     isUpdating: false,
     companyToUpdate: {},
     error: '',
-    companyFilterRows: ['created_at', 'updated_at', 'store_id','store'],
+    companyFilterRows: ['created_at', 'updated_at', 'store_id','store','bank_accounts','business_category'],
     filterRowsOp: [],
 };
 

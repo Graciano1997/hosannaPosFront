@@ -397,7 +397,6 @@ const Details = React.memo(({closeDetails,filterDetails=[],rowStyle, itemDetails
                         navegate(`${rootpath}sale/devolution`)}}
                     className="bg-red-300 p-2 rounded hover:shadow"> {firstCapitalize(t('returning'))}</button>}
                 </div>
-
             </div>
             </div>
         </Modal>

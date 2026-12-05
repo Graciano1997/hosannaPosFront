@@ -153,12 +153,12 @@ const Navegation = React.memo(
                 content={firstCapitalize(t("cash_register"))}
             className={``}
             />
-            {/* <Li
+            <Li
                 path={rootpath + "mystore"}
                 icon={<GlobeAltIcon className="w-5 h-5 text-[#323232] cursor-pointer hover:shadow" />}
                 content={firstCapitalize(t("My store"))}
             className={``}
-            /> */}
+            /> 
             </>
             )}
 

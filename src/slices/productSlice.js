@@ -1,7 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { removeDiacritics } from "../lib/removeDiacritic";
 import { getIpTenant, Ip } from "../lib/ip";
-import { removeDuplicate } from "../lib/removeDuplicate";
 
 const initialState = {
     products:[],
@@ -24,13 +23,19 @@ const initialState = {
     productSaleHistory:null,
     productStockHistory:null,
     topSellingProducts:[],
-    expiredsTotal:0
+    expiredsTotal:0,
+    pagination:null
 };
 
-export const fetchProducts = createAsyncThunk("productState/fetchProducts", async (last_created_at=null)=>{
-    const response = await fetch(`${getIpTenant()}products`);
+export const fetchProducts = createAsyncThunk("productState/fetchProducts", async (params=new URLSearchParams)=>{
+    const response = await fetch(`${getIpTenant()}products${params?`?${params}`:``}`);
     return response.json();
     });
+
+export const fetchSearchingProducts = createAsyncThunk("productState/fetchSearchingProducts", async (params=new URLSearchParams)=>{
+const response = await fetch(`${getIpTenant()}products${params?`?${params}`:``}`);
+return response.json();
+});
 
 export const fetchAlertProducts = createAsyncThunk("productState/fetchAlertProducts", async ()=>{
     const response = await fetch(`${getIpTenant()}products/alert/`,{ method:'GET', 
@@ -232,21 +237,7 @@ const productSlice = createSlice({
     state.loading=false;
     state.error='';
     state.products = action.payload.data;
-    // state.last_created_at=action.payload.last_created_at;
-    
-    // if(action.payload.last_created_at && (action.payload.data).length){    
-
-    //     if((state.products).length==0){
-    //         state.products = action.payload.data;
-    //      }else{
-    //         if(state.isLoadingMore){
-    //             state.products = removeDuplicate([...state.products,...action.payload.data],'id');
-    //         }else{
-    //         state.isLoadingMore = false;              
-    //         state.products = action.payload.data;
-    //         }
-    //      }
-    // }
+    state.pagination=action.payload.pagination
     });
 
 
@@ -328,6 +319,11 @@ const productSlice = createSlice({
         // if(action.payload !=undefined){
             // state.topSellingProducts = action.payload.data;
         // }
+    })
+
+    builder.addCase(fetchSearchingProducts.fulfilled,(state,action)=>{
+        console.log("the backend data",action.payload)
+        state.productsSearched=action.payload.data
     })
 
     builder.addCase(fetchTopSellingProducts.fulfilled,(state,action)=>{

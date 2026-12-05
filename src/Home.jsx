@@ -29,7 +29,7 @@ import { firstCapitalize } from './lib/firstCapitalize'
 import { useTranslation } from 'react-i18next'
 import Account from './components/settings/Account'
 import { fetchPrinterConfig } from './slices/printerSlice'
-import { MyStore } from './components/mystore/Mystore'
+import MyStore  from './components/mystore/MyStore'
 import StockMovements from './components/Stock/StockMovements'
 import Devolution from './components/devolution/Devolution'
 import CreateCompany from './components/Login/CreateCompany'
@@ -142,8 +142,7 @@ const Home = React.memo(
       </>
     }
 
-      {appState.invoiceView && appState.urlItem && <PdfViewer closeHandler={closeInvoiceView} url={appState.urlItem}/>}
-      
+      {appState.invoiceView && appState.urlItem && <PdfViewer closeHandler={closeInvoiceView} url={appState.urlItem}/>}      
       { appState.isSearching && (<Search/>)}
       { appState.showToast && (<ShowToast object={appState.toastObject} />)}
       { appState.isExporting && (<Export stopExporting={StopExporting} />) }

@@ -13,6 +13,7 @@ import CreateCategory from "./CreateCategory";
 import ProductConfiguration from "./ProductConfiguration";
 import ExpiredProducts from "./ExpiredProducts";
 import AlertProducts from "./AlertProducts";
+import { ProductFilter } from "./ProductFilter";
 
 const TopSellingProducts = () => {
     const {t} = useTranslation();
@@ -61,12 +62,16 @@ const Product=()=>{
     const [isShowing,setIsShowing]=useState(false);
     const dispatch = useDispatch();
     const productState = useSelector((state)=>state.productState);
+    const [productQueryParam, setProductQueryParam] = useState({category_id: ''})
 
     useEffect(()=>{
         const loadData = async () => {
+            
+            const params = new URLSearchParams({...productQueryParam});
+
             await Promise.all([
+                dispatch(fetchProducts(params)),
                 dispatch(fetchCategories()),
-                dispatch(fetchProducts()),
                 dispatch(fetchExpiredProducts()),
                 dispatch(fetchProductConfiguration()),
                 dispatch(fetchAlertProducts()),
@@ -74,13 +79,15 @@ const Product=()=>{
             ])
         }
         loadData();
-    },[dispatch]);
+    },[dispatch,productQueryParam]);
+
 
     const categoryState = useSelector((state)=>state.categoryState);
     const filterProductDetails =['id','category_id','image'];
     const filterCategoryDetails =['id','parent_category_id'];
     const products = productState.products || [];
-    
+    const productPagination = productState.pagination || {};
+
     const [collectionToExport,setColumnsToExport]=useState({
         model:t('products'),
         data:products
@@ -120,6 +127,7 @@ const Product=()=>{
     },[appState.activeTab]);
 
 
+
     return(
         <CardWrapper>
         <Title create={creatingProduct} title={t('products')}
@@ -128,7 +136,18 @@ const Product=()=>{
         <TabWrapper>
         
         {appState.activeTab=="tab1" &&
-            <Table addItem={true} filterDetails={filterProductDetails} setCollection={setProducts} filterRows={(productState.productFilterRows).concat('category_id')} update={updatingProduct} create={creatingProduct} deleteItem={deleteProduct} dispatcher={setProducts} fetcher={fetchProducts} collection={products || []} loadingMore={loadingMore} fetcherParam={productState.last_created_at}/>
+            <Table addItem={true} filterDetails={filterProductDetails} 
+            setCollection={setProducts} 
+            filterRows={(productState.productFilterRows).concat('category_id')}
+            update={updatingProduct} 
+            create={creatingProduct} deleteItem={deleteProduct} dispatcher={setProducts} 
+            fetcher={fetchProducts} collection={products || []} 
+            loadingMore={loadingMore} 
+            fetcherParam={new URLSearchParams({...productQueryParam})}
+            pagination={productPagination}
+            handlerPagination={setProductQueryParam}
+            filterComponent={<ProductFilter changeHandler={setProductQueryParam} category={categoryState.categories}/>}
+            />
         }
         
         {appState.activeTab=="tab2"  && (<ProductDashboard/>)}

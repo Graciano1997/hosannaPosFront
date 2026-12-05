@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import React, { useEffect, useRef, useState } from "react";
-import { searchProduct } from "../../slices/productSlice";
+import { fetchSearchingProducts, searchProduct } from "../../slices/productSlice";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import SearchedItem from "./SearchedItem";
 import { useTranslation } from "react-i18next";
@@ -18,9 +18,22 @@ const SearchedProducts = React.memo(
     useEffect(()=>{
         inputRef.current.focus();
     },[]);
-
     let searchedProducts = useSelector((state)=>state.productState.productsSearched);
 
+
+    const SearchProductHandler = (query)=>{
+        dispatch(searchProduct(query))
+        if(searchedProducts.length===0){
+            const params=new URLSearchParams({
+                search:query,
+                per_page:100
+            })
+
+            dispatch(fetchSearchingProducts(params))
+        }
+    }
+
+    
     return(
         <div className="flex flex-col gap-3 mt-[2rem] p-3">
         <div className="flex flex-col gap-3">
@@ -37,7 +50,7 @@ const SearchedProducts = React.memo(
                     (evt)=>{
                         if(evt.key=="Enter" && evt.target.value!='' ){
                             setQuery(evt.target.value)
-                            dispatch(searchProduct(evt.target.value));
+                            SearchProductHandler(evt.target.value)
                             setSearch(true);
                         }
                 }}
@@ -46,7 +59,7 @@ const SearchedProducts = React.memo(
                 <MagnifyingGlassIcon
                 onClick={()=>{
                     if(query!=''){
-                        dispatch(searchProduct(query));
+                        SearchProductHandler(query)
                         setSearch(true);
                     }
                 }}
